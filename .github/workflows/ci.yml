@@ -28,7 +28,7 @@ jobs:
         run: dotnet build ${{ env.SOLUTION_FILE }} --no-restore
 
       - name: Run tests
-      env:
+        env:
           TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
           TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
-      run: dotnet test ${{ env.SOLUTION_FILE }} --no-build
+        run: dotnet test ${{ env.SOLUTION_FILE }} --no-build
