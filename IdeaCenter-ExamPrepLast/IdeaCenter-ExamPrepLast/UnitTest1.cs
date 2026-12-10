@@ -26,7 +26,8 @@ namespace IdeaCenter_ExamPrepLast
             RestResponse<AuthenticationDTO> loginResponse = await loginClient.ExecuteAsync<AuthenticationDTO>(loginRequest);
 
             Assert.That(loginResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), "Authentication failed.");
-            Assert.That(loginResponse.Data.AccessToken, Is.Not.Null.And.Not.Empty, "Access token is null or empty.");
+            Assert.That(loginResponse.Data, Is.Not.Null, "Response data is null.");
+            Assert.That(loginResponse.Data!.AccessToken, Is.Not.Null.And.Not.Empty, "Access token is null or empty.");
 
             client = new RestClient(new RestClientOptions(BaseUrl)
             {
@@ -59,8 +60,9 @@ namespace IdeaCenter_ExamPrepLast
                     await client.ExecuteAsync<ApiResponseDTO>(request);
 
                 Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
-                Assert.That(response.Data.Msg, Is.EqualTo("Successfully created!"));
-            }
+                Assert.That(response.Data, Is.Not.Null, "Response data is null.");
+                Assert.That(response.Data!.Msg, Is.EqualTo("Successfully created!"));
+        }
         [Test, Order(2)]
         public async Task GetAllIdeas_ShouldSucceed()
         {
