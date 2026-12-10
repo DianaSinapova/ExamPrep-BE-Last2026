@@ -7,7 +7,7 @@ on:
 
 env:
   DOTNET_VERSION: '10.0.x'
-  SOLUTION_FILE: 'IdeaCenter-ExamPrepLast.slnx'
+  SOLUTION_FILE: 'IdeaCenter-ExamPrepLast/IdeaCenter-ExamPrepLast.slnx'
 
 jobs:
   build-and-test:
@@ -31,4 +31,4 @@ jobs:
       env:
           TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
           TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
-        run: dotnet test ${{ env.SOLUTION_FILE }} --no-build
+      run: dotnet test ${{ env.SOLUTION_FILE }} --no-build
